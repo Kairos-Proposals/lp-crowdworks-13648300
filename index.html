@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>fam探偵社 ホームページリニューアルご提案｜Kairos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-deep:#0B1F3A;
+    --navy:#16304F;
+    --navy-soft:#223d5e;
+    --sage:#9FB8A8;
+    --sage-light:#D9E5DC;
+    --gray:#5C6670;
+    --gray-soft:#9aa3ab;
+    --paper:#F4F5F3;
+    --white:#ffffff;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Noto Sans JP',sans-serif;
+    color:var(--navy-deep);
+    background:var(--paper);
+    line-height:1.85;
+    font-weight:300;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4{
+    font-family:'Noto Serif JP',serif;
+    font-weight:600;
+    color:var(--navy-deep);
+  }
+  .eyebrow{
+    font-family:'Cormorant Garamond',serif;
+    letter-spacing:0.35em;
+    font-size:0.75rem;
+    color:var(--sage);
+    text-transform:uppercase;
+    font-weight:600;
+  }
+  a{text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px;}
+
+  /* ---------- Header ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:rgba(11,31,58,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid rgba(159,184,168,0.25);
+  }
+  header .wrap{
+    display:flex;align-items:center;justify-content:space-between;
+    height:64px;
+  }
+  .brand{
+    font-family:'Cormorant Garamond',serif;
+    color:var(--white);
+    font-size:1.3rem;
+    letter-spacing:0.15em;
+  }
+  .brand span{color:var(--sage);}
+  header .tag{
+    color:var(--sage-light);
+    font-size:0.72rem;
+    letter-spacing:0.08em;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    background:
+      radial-gradient(circle at 80% 20%, rgba(159,184,168,0.12), transparent 55%),
+      linear-gradient(160deg, var(--navy-deep) 0%, var(--navy) 60%, var(--navy-soft) 100%);
+    color:var(--white);
+    padding-top:64px;
+    overflow:hidden;
+  }
+  .web-pattern{
+    position:absolute;
+    top:50%;right:-10%;
+    width:900px;height:900px;
+    transform:translateY(-50%);
+    border-radius:50%;
+    background:
+      repeating-conic-gradient(from 0deg, rgba(159,184,168,0.10) 0deg 0.6deg, transparent 0.6deg 15deg),
+      repeating-radial-gradient(circle, rgba(159,184,168,0.14) 0 1px, transparent 1px 58px);
+    mask-image: radial-gradient(circle, black 55%, transparent 78%);
+    pointer-events:none;
+  }
+  .web-dot{
+    position:absolute;
+    width:10px;height:10px;border-radius:50%;
+    background:var(--sage);
+    box-shadow:0 0 18px 4px rgba(159,184,168,0.6);
+  }
+  .hero-inner{
+    position:relative;z-index:2;
+    max-width:720px;
+    padding:0 24px;
+  }
+  .hero-inner .eyebrow{margin-bottom:22px;display:block;}
+  .hero-inner h1{
+    font-size:clamp(2.1rem,4.6vw,3.4rem);
+    line-height:1.5;
+    color:var(--white);
+    margin-bottom:28px;
+  }
+  .hero-inner h1 em{
+    font-style:normal;
+    color:var(--sage);
+    border-bottom:2px solid var(--sage);
+    padding-bottom:2px;
+  }
+  .hero-inner p{
+    color:var(--sage-light);
+    font-size:1rem;
+    max-width:560px;
+    margin-bottom:36px;
+    font-weight:300;
+  }
+  .hero-meta{
+    display:flex;gap:28px;flex-wrap:wrap;
+    border-top:1px solid rgba(255,255,255,0.18);
+    padding-top:24px;
+  }
+  .hero-meta div{font-size:0.78rem;color:var(--gray-soft);}
+  .hero-meta strong{
+    display:block;color:var(--white);
+    font-family:'Noto Serif JP',serif;
+    font-size:0.95rem;
+    margin-bottom:4px;
+  }
+
+  section{position:relative;padding:110px 0;}
+  .section-head{margin-bottom:56px;max-width:680px;}
+  .section-head .eyebrow{display:block;margin-bottom:14px;}
+  .section-head h2{
+    font-size:clamp(1.6rem,3vw,2.3rem);
+    line-height:1.6;
+  }
+  .section-head p.lead{
+    margin-top:18px;color:var(--gray);font-size:0.95rem;
+  }
+
+  /* ---------- Understanding ---------- */
+  .understand{
+    background:var(--white);
+  }
+  .understand .grid{
+    display:grid;grid-template-columns:1.1fr 0.9fr;gap:60px;align-items:center;
+  }
+  .understand-text p{color:var(--gray);margin-bottom:18px;font-size:0.96rem;}
+  .understand-text .quote{
+    font-family:'Noto Serif JP',serif;
+    font-size:1.15rem;
+    color:var(--navy);
+    border-left:3px solid var(--sage);
+    padding:4px 0 4px 22px;
+    margin:28px 0;
+  }
+  .visual-box{
+    position:relative;height:420px;
+    background:var(--navy-deep);
+    border-radius:4px;
+    overflow:hidden;
+  }
+  .wheel{
+    position:absolute;
+    border-radius:50%;
+    border:1px solid rgba(159,184,168,0.5);
+  }
+  .wheel.w1{width:260px;height:260px;top:-60px;left:-60px;}
+  .wheel.w2{width:170px;height:170px;top:-15px;left:15px;}
+  .wheel.w3{width:90px;height:90px;top:40px;left:70px;}
+  .wheel.w4{width:300px;height:300px;bottom:-100px;right:-80px;border-color:rgba(159,184,168,0.3);}
+  .wheel.w5{width:180px;height:180px;bottom:-30px;right:10px;border-color:rgba(159,184,168,0.45);}
+  .grid-overlay{
+    position:absolute;inset:0;
+    background-image:
+      linear-gradient(rgba(159,184,168,0.14) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(159,184,168,0.14) 1px, transparent 1px);
+    background-size:34px 34px;
+    opacity:0.5;
+  }
+  .visual-caption{
+    position:absolute;bottom:22px;left:22px;right:22px;
+    color:var(--sage-light);
+    font-size:0.75rem;
+    letter-spacing:0.08em;
+    font-family:'Cormorant Garamond',serif;
+    border-top:1px solid rgba(159,184,168,0.35);
+    padding-top:10px;
+  }
+
+  /* ---------- Strengths ---------- */
+  .strengths{background:var(--paper);}
+  .card-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:28px;
+  }
+  .card{
+    background:var(--white);
+    border:1px solid rgba(92,102,112,0.15);
+    border-top:3px solid var(--sage);
+    padding:34px 28px;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .card:hover{transform:translateY(-6px);box-shadow:0 18px 34px rgba(11,31,58,0.1);}
+  .icon{
+    width:48px;height:48px;margin-bottom:22px;position:relative;
+  }
+  .icon.i-mag{border:2px solid var(--navy);border-radius:50%;width:30px;height:30px;}
+  .icon.i-mag::after{
+    content:"";position:absolute;width:16px;height:2px;background:var(--navy);
+    bottom:-6px;right:-10px;transform:rotate(45deg);
+  }
+  .icon.i-structure{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:4px;
+  }
+  .icon.i-structure span{background:var(--sage);height:14px;}
+  .icon.i-structure span:nth-child(2){background:var(--navy);}
+  .icon.i-funnel{
+    width:0;height:0;
+    border-left:24px solid transparent;
+    border-right:24px solid transparent;
+    border-top:36px solid var(--sage);
+    position:relative;
+  }
+  .icon.i-funnel::after{
+    content:"";position:absolute;top:36px;left:-4px;
+    width:8px;height:16px;background:var(--navy);
+  }
+  .icon.i-biz{
+    border:2px solid var(--navy);width:40px;height:30px;position:relative;
+  }
+  .icon.i-biz::before{
+    content:"";position:absolute;top:-8px;left:8px;width:24px;height:8px;border:2px solid var(--navy);border-bottom:none;
+  }
+  .icon.i-support{
+    border-radius:50%;
+    border:2px solid var(--sage);
+    width:40px;height:40px;position:relative;
+  }
+  .icon.i-support::after{
+    content:"";position:absolute;top:50%;left:50%;
+    width:16px;height:16px;border:2px solid var(--navy);
+    border-radius:50%;
+    transform:translate(-50%,-50%);
+  }
+  .card h3{font-size:1.08rem;margin-bottom:12px;}
+  .card p{color:var(--gray);font-size:0.9rem;}
+
+  /* ---------- Process ---------- */
+  .process{background:var(--navy-deep);color:var(--white);}
+  .process .section-head h2{color:var(--white);}
+  .process .section-head p.lead{color:var(--sage-light);}
+  .timeline{
+    position:relative;
+    margin-top:20px;
+  }
+  .timeline::before{
+    content:"";
+    position:absolute;left:19px;top:6px;bottom:6px;
+    width:1px;background:rgba(159,184,168,0.35);
+  }
+  .t-item{
+    position:relative;
+    padding-left:60px;
+    margin-bottom:46px;
+  }
+  .t-item:last-child{margin-bottom:0;}
+  .t-item::before{
+    content:"";
+    position:absolute;left:12px;top:4px;
+    width:16px;height:16px;border-radius:50%;
+    background:var(--navy-deep);
+    border:2px solid var(--sage);
+  }
+  .t-num{
+    font-family:'Cormorant Garamond',serif;
+    color:var(--sage);
+    font-size:0.85rem;
+    letter-spacing:0.2em;
+    margin-bottom:6px;
+    display:block;
+  }
+  .t-item h3{color:var(--white);font-size:1.05rem;margin-bottom:8px;}
+  .t-item p{color:var(--sage-light);font-size:0.88rem;max-width:560px;}
+
+  /* ---------- Pages list ---------- */
+  .pagelist{background:var(--white);}
+  .pl-grid{
+    display:grid;grid-template-columns:repeat(2,1fr);gap:18px 40px;
+  }
+  .pl-item{
+    display:flex;align-items:baseline;gap:14px;
+    border-bottom:1px solid rgba(92,102,112,0.18);
+    padding-bottom:12px;
+    font-size:0.92rem;
+    color:var(--navy);
+  }
+  .pl-item .pl-no{
+    font-family:'Cormorant Garamond',serif;
+    color:var(--sage);
+    font-size:0.95rem;
+    min-width:28px;
+  }
+
+  /* ---------- CTA ---------- */
+  .cta{
+    background:linear-gradient(135deg, var(--navy) 0%, var(--navy-deep) 100%);
+    color:var(--white);
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .cta::before{
+    content:"";
+    position:absolute;inset:0;
+    background:
+      repeating-conic-gradient(from 10deg, rgba(159,184,168,0.06) 0deg 0.5deg, transparent 0.5deg 12deg);
+    opacity:0.6;
+  }
+  .cta-inner{position:relative;z-index:2;max-width:640px;margin:0 auto;}
+  .cta .eyebrow{display:block;margin-bottom:18px;}
+  .cta h2{color:var(--white);font-size:clamp(1.5rem,3.2vw,2.1rem);margin-bottom:22px;line-height:1.6;}
+  .cta p{color:var(--sage-light);margin-bottom:38px;font-size:0.95rem;}
+  .btn{
+    display:inline-block;
+    background:var(--sage);
+    color:var(--navy-deep);
+    font-family:'Noto Serif JP',serif;
+    font-weight:600;
+    padding:16px 46px;
+    border-radius:2px;
+    letter-spacing:0.05em;
+    font-size:0.95rem;
+    transition:background .2s ease, transform .2s ease;
+  }
+  .btn:hover{background:var(--sage-light);transform:translateY(-2px);}
+  .cta-sub{
+    margin-top:28px;font-size:0.78rem;color:var(--gray-soft);
+  }
+
+  footer{
+    background:var(--navy-deep);
+    color:var(--gray-soft);
+    text-align:center;
+    padding:30px 0;
+    font-size:0.75rem;
+    border-top:1px solid rgba(159,184,168,0.15);
+  }
+  footer span{color:var(--sage);}
+
+  @media (max-width:860px){
+    .understand .grid{grid-template-columns:1fr;}
+    .visual-box{height:300px;}
+    .card-grid{grid-template-columns:1fr 1fr;}
+    .pl-grid{grid-template-columns:1fr;}
+  }
+  @media (max-width:560px){
+    section{padding:80px 0;}
+    .card-grid{grid-template-columns:1fr;}
+    header .tag{display:none;}
+    .hero-meta{gap:18px;}
+    .web-pattern{width:600px;height:600px;right:-30%;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="brand">KAIROS<span>.</span></div>
+    <div class="tag">fam探偵社様 ホームページ全面リニューアル ご提案</div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="web-pattern"></div>
+  <div class="web-dot" style="top:34%;right:28%;"></div>
+  <div class="web-dot" style="top:58%;right:14%;width:6px;height:6px;"></div>
+  <div class="hero-inner">
+    <span class="eyebrow">Proposal for fam Detective Agency</span>
+    <h1>答えを急がず、<br><em>信頼</em>から、依頼される探偵社へ。</h1>
+    <p>
+      一件一件に向き合うため、あえて案件数を絞る。自社開発の機材とバイクで、
+      東海の現場を誰より深く知る。その誠実さを、はじめて訪れる方にも
+      一目で伝わるホームページへ——Kairosがリニューアルをご提案します。
+    </p>
+    <div class="hero-meta">
+      <div><strong>fam探偵社</strong>愛知・岐阜・三重</div>
+      <div><strong>現状</strong>WordPress運用中</div>
+      <div><strong>目的</strong>個人・法人・同業からの問い合わせ獲得</div>
+    </div>
+  </div>
+</section>
+
+<section class="understand">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Understanding</span>
+      <h2>「こだわりの深さ」が、まだ伝わりきっていない。</h2>
+    </div>
+    <div class="grid">
+      <div class="understand-text">
+        <p>
+          fam探偵社様の強みを拝見して感じたのは、どれも「他社には簡単に真似できない」
+          本質的な差別化要因であるということです。経験10年以上の代表者が直接対応する体制、
+          依頼者に向き合うための受任数の制限、現場で磨かれた自社開発機材、そして
+          東海地方では珍しいバイクを活用した機動的な調査——これらは価格や広告では
+          測れない「信頼の根拠」です。
+        </p>
+        <div class="quote">
+          しかし現状のサイトでは、この「根拠」が文章として点在するにとどまり、
+          訪問者が短時間で「ここなら安心して相談できる」と感じる導線になっていません。
+        </div>
+        <p>
+          探偵への相談は、多くの方にとって人生で一度あるかないかの、不安を抱えた決断です。
+          だからこそ必要なのは、派手な演出ではなく「誠実に、確かに対応してくれる」という
+          確信を積み重ねる設計。私たちは、デザインを整えることと同時に、ページ構成・
+          文章・導線のすべてを「問い合わせへの納得感」という一本の軸で組み直すことを
+          ご提案します。
+        </p>
+      </div>
+      <div class="visual-box">
+        <div class="grid-overlay"></div>
+        <div class="wheel w1"></div>
+        <div class="wheel w2"></div>
+        <div class="wheel w3"></div>
+        <div class="wheel w4"></div>
+        <div class="wheel w5"></div>
+        <div class="visual-caption">Fieldwork — Custom Equipment / Motorcycle Investigation</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="strengths">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">What Kairos Offers</span>
+      <h2>Kairosがご提供できる価値</h2>
+      <p class="lead">デザインの刷新にとどまらず、構成・導線・運用まで一貫してお引き受けします。</p>
+    </div>
+    <div class="card-grid">
+      <div class="card">
+        <div class="icon i-mag"></div>
+        <h3>信頼を可視化するブランドデザイン</h3>
+        <p>紺・薄緑・グレーを軸に、清潔感と誠実さ、過度に装飾しない高級感を両立。
+          代表者・機材・バイクの写真を活かす余白設計で、言葉より先に「安心」を伝えます。</p>
+      </div>
+      <div class="card">
+        <div class="icon i-structure"><span></span><span></span><span></span></div>
+        <h3>強みが伝わるページ構成設計</h3>
+        <p>「選ばれる理由」「代表者紹介」「自社機材」「バイク調査」を独立したページとして設計し、
+          各強みを深く、検索にも強い形で伝えます。全体で16〜20ページ規模を想定。</p>
+      </div>
+      <div class="card">
+        <div class="icon i-funnel"></div>
+        <h3>問い合わせ率を意識した導線とSEO</h3>
+        <p>料金・事例・FAQを読んだ直後に迷わず相談できる位置にCTAを配置。
+          地域名×調査種別での検索流入を見据えたページ構造・内部対策も設計します。</p>
+      </div>
+      <div class="card">
+        <div class="icon i-biz"></div>
+        <h3>法人・同業者向け専用導線</h3>
+        <p>個人のお客様向けの安心設計とは別に、法人向けサービスページ、
+          同業探偵社向けの業務委託・協力依頼ページを独立構築し、目的別に出し分けます。</p>
+      </div>
+      <div class="card">
+        <div class="icon i-support"></div>
+        <h3>公開後も伴走する運用保守</h3>
+        <p>WordPressでの再構築を基本に、ご自身で更新できる仕組みを整備。
+          公開後の文言修正・事例追加・軽微な改善まで継続してご相談いただけます。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pagelist">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Page Structure (Draft)</span>
+      <h2>構成案のイメージ（ご相談のうえ確定します）</h2>
+      <p class="lead">既存WordPressの資産活用／再構築のどちらが最適かは、初回のお打ち合わせで現状を拝見した上で判断をご提案します。</p>
+    </div>
+    <div class="pl-grid">
+      <div class="pl-item"><span class="pl-no">01</span>トップページ（強み・導線の集約）</div>
+      <div class="pl-item"><span class="pl-no">02</span>代表者紹介・会社紹介</div>
+      <div class="pl-item"><span class="pl-no">03</span>fam探偵社が選ばれる理由</div>
+      <div class="pl-item"><span class="pl-no">04</span>調査サービス一覧・詳細</div>
+      <div class="pl-item"><span class="pl-no">05</span>調査料金のご案内</div>
+      <div class="pl-item"><span class="pl-no">06</span>自社開発機材の紹介</div>
+      <div class="pl-item"><span class="pl-no">07</span>バイク調査の紹介</div>
+      <div class="pl-item"><span class="pl-no">08</span>調査事例・お客様の声</div>
+      <div class="pl-item"><span class="pl-no">09</span>よくある質問</div>
+      <div class="pl-item"><span class="pl-no">10</span>法人のお客様向けページ</div>
+      <div class="pl-item"><span class="pl-no">11</span>同業探偵社向け業務委託ページ</div>
+      <div class="pl-item"><span class="pl-no">12</span>お問い合わせ（電話・フォーム・LINE想定）</div>
+    </div>
+  </div>
+</section>
+
+<section class="process">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Process</span>
+      <h2>進め方・スケジュールのイメージ</h2>
+      <p class="lead">納期・ご予算は内容を拝見したうえで改めてご相談させてください。おおよその流れは以下の通りです。</p>
+    </div>
+    <div class="timeline">
+      <div class="t-item">
+        <span class="t-num">STEP 01</span>
+        <h3>ヒアリング・現状分析（1〜2週間）</h3>
+        <p>既存サイトのアクセス状況、問い合わせ経路、現場写真・素材の有無を確認し、
+          WordPress活用か再構築かを含めた最適な方針をご提案します。</p>
+      </div>
+      <div class="t-item">
+        <span class="t-num">STEP 02</span>
+        <h3>構成・コンテンツ設計（2〜3週間）</h3>
+        <p>ページ構成、各ページの見出し・訴求内容、SEOキーワードを設計書としてまとめ、
+          認識をすり合わせたうえでデザイン制作に進みます。</p>
+      </div>
+      <div class="t-item">
+        <span class="t-num">STEP 03</span>
+        <h3>デザイン制作（2〜3週間）</h3>
+        <p>トップページと主要下層ページのデザインを先行ご提示。
+          写真の活かし方・配色・文字組みをすり合わせながら確定します。</p>
+      </div>
+      <div class="t-item">
+        <span class="t-num">STEP 04</span>
+        <h3>実装・原稿流し込み（3〜4週間）</h3>
+        <p>WordPressへの実装、全ページの文章・写真の反映、スマートフォン表示の確認、
+          お問い合わせフォームの設定まで行います。</p>
+      </div>
+      <div class="t-item">
+        <span class="t-num">STEP 05</span>
+        <h3>確認・公開・運用開始</h3>
+        <p>表示速度やお問い合わせ動作の最終確認を行い公開。公開後の更新方法のご案内、
+          軽微な修正や追加ページのご相談も継続して承ります。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <div class="cta-inner">
+      <span class="eyebrow">Next Step</span>
+      <h2>まずは現状のサイトを拝見しながら、<br>具体的なご提案をお話しさせてください。</h2>
+      <p>
+        自己紹介・制作実績・本件への具体的な方向性案、概算のお見積もりとお見積もり期間を
+        あわせてご案内いたします。ご不明な点があればお気軽にお問い合わせください。
+      </p>
+      <a href="#" class="btn">Kairosに相談する</a>
+      <div class="cta-sub">ヒアリングのみのご相談も歓迎です。ご返信は通常1〜2営業日以内。</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Kairos</span> — Web制作・システム開発チーム ｜ fam探偵社様 ホームページリニューアル ご提案資料
+  </div>
+</footer>
+
+</body>
+</html>
